@@ -413,14 +413,10 @@ custom:
                                    #   daily         → 强制全天汇总
                                    #   current       → 强制当前榜单
                                    #   incremental   → 强制增量模式
-    push: false                    # 是否发送推送通知
-    report_mode: "current"         # 报告模式:
-                                   #   daily       → 当日所有新闻的汇总
-                                   #   current     → 当前在榜的新闻
-                                   #   incremental → 只推送新增内容
+    push: false                    # 静默期不推送，只在早间窗口推一次
+    report_mode: "daily"           # 汇总全天新闻，对应"过去 24 小时"
 
-                                   
-    # frequency_file: "general.txt"
+    frequency_file: "my_interests.txt"
                                    # 关键词文件（可选，位于 config/custom/keyword/）
                                    # 不填则使用默认的 config/frequency_words.txt
                                    # 时间段（period）中也可以设置此字段来覆盖默认值
@@ -478,19 +474,19 @@ custom:
 
     weekday_morning:
       name: "工作日早间"
-      start: "08:00"
-      end: "10:00"                 # 跨度 2h，留足触发裕量
+      start: "07:00"
+      end: "09:00"                 # 跨度 2h，留足触发裕量
       # frequency_file: "xxx.txt"               # 关键词文件（可选，位于 config/custom/keyword/）
       # interests_file: "xxx.txt"                # AI 兴趣文件（可选，位于 config/custom/ai/）
       # filter_method: "keyword"                # 筛选策略（可选: keyword | ai，不填用全局 filter.method）
       push: true                   # 早上推送一次
-      report_mode: "incremental"   # 只推新增内容
+      report_mode: "daily"         # 过去 24 小时汇总，避免漏掉隔夜消息
       # once 继承 default（push: true）→ 窗口内只推一次
 
     weekend_morning:
       name: "周末早间"
-      start: "10:00"
-      end: "12:00"                 # 跨度 2h
+      start: "08:00"
+      end: "10:00"                 # 跨度 2h
       # frequency_file: "xxx.txt"               # 关键词文件（可选，位于 config/custom/keyword/）
       # interests_file: "xxx.txt"                # AI 兴趣文件（可选，位于 config/custom/ai/）
       # filter_method: "keyword"                # 筛选策略（可选: keyword | ai，不填用全局 filter.method）
@@ -520,10 +516,10 @@ custom:
   # 然后在第 3 步的 week_map 中分配给不同的星期。
   # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   day_plans:
-    workday:                       # 工作日计划
-      periods: ["deep_quiet", "weekday_morning", "evening_summary"]
-    weekend:                       # 周末计划（用 weekend_morning 替换 weekday_morning）
-      periods: ["deep_quiet", "weekend_morning", "evening_summary"]
+    workday:                       # 工作日：只保留早间一次推送
+      periods: ["deep_quiet", "weekday_morning"]
+    weekend:                       # 周末：同样只有早间一次
+      periods: ["deep_quiet", "weekend_morning"]
 
 
   # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
